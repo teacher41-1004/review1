@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>REVIEW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --sun:#FFC93C; --sky:#4EA8DE; --coral:#FF6B6B; --grass:#4CAF7D;
+    --cream:#FFF8EC; --ink:#2B2B2B; --grape:#8E6FCB; --paper:#FFFFFF;
+    box-sizing:border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{
+    margin:0; padding:0; height:100%; overflow:hidden;
+    background: var(--cream);
+    font-family:'Nunito', system-ui, sans-serif;
+    color:var(--ink);
+  }
+  body{
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(78,168,222,0.16) 0, transparent 40%),
+      radial-gradient(circle at 92% 85%, rgba(255,201,60,0.22) 0, transparent 42%),
+      radial-gradient(circle at 90% 10%, rgba(255,107,107,0.14) 0, transparent 35%);
+  }
+  .stage{ height:100%; display:flex; align-items:center; justify-content:center; padding:14px; }
+  .card{
+    width:100%; max-width:460px; height:100%; max-height:800px;
+    background:var(--paper); border-radius:28px; border:4px solid var(--ink);
+    box-shadow: 0 10px 0 var(--ink);
+    display:flex; flex-direction:column; overflow:hidden; position:relative;
+  }
+  .head{ padding:12px 18px 10px; background:var(--sky); border-bottom:4px solid var(--ink); flex-shrink:0; }
+  .head-row{ display:flex; align-items:center; justify-content:space-between; font-family:'Baloo 2', sans-serif; }
+  .brand{ font-weight:800; font-size:1.2rem; color:#fff; text-shadow: 2px 2px 0 rgba(0,0,0,0.18); }
+  .score-pill{ background:#fff; border:3px solid var(--ink); border-radius:999px; padding:4px 12px; font-weight:800; font-size:0.95rem; color:var(--ink); display:flex; align-items:center; gap:5px; }
+  .progress-track{ margin-top:9px; height:12px; background:rgba(255,255,255,0.55); border:3px solid var(--ink); border-radius:999px; overflow:hidden; display:flex; }
+  .progress-seg{ height:100%; border-right:2px solid var(--ink); }
+  .seg-paul{ background:var(--sun); }
+  .seg-roman{ background:#D8CCF0; }
+  .seg-review{ background:var(--coral); }
+  .q-count{ font-size:0.74rem; font-weight:700; color:#fff; margin-top:6px; opacity:0.95; }
+
+  .section-banner{
+    display:flex; align-items:center; gap:8px; padding:8px 14px; margin:8px 14px 0;
+    border:3px solid var(--ink); border-radius:14px;
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:0.85rem; flex-shrink:0;
+  }
+  .banner-paul{ background:var(--sun); }
+  .banner-roman{ background:#D8CCF0; }
+  .banner-review{ background:#BFE3FF; }
+
+  .body{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px 18px; gap:8px; position:relative; min-height:0; }
+  .cat-tag{ font-family:'Baloo 2', sans-serif; font-weight:700; font-size:0.72rem; padding:3px 11px; border-radius:999px; border:3px solid var(--ink); text-transform:uppercase; letter-spacing:0.3px; }
+  .cat-clock{background:var(--sun);}
+  .cat-roman{background:#D8CCF0;}
+  .cat-review{background:#BFE3FF;}
+
+  .illustration{ width:140px; height:140px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .clock-face{ fill:#fff; stroke:var(--ink); stroke-width:6; }
+  .clock-tick{ stroke:var(--ink); stroke-width:3; stroke-linecap:round; }
+  .clock-hand-hour{ stroke:var(--ink); stroke-width:7; stroke-linecap:round; }
+  .clock-hand-min{ stroke:var(--coral); stroke-width:5; stroke-linecap:round; }
+  .clock-pin{ fill:var(--ink); }
+  .clock-num{ font-family:'Baloo 2', sans-serif; font-weight:700; font-size:14px; fill:var(--ink); text-anchor:middle; dominant-baseline:middle; }
+  .sundial-base{ fill:#E9DFC8; stroke:var(--ink); stroke-width:6; }
+  .sundial-gnomon{ fill:#8a6d3b; stroke:var(--ink); stroke-width:3; }
+  .sundial-shadow{ stroke:#00000055; stroke-width:5; stroke-linecap:round; }
+  .emoji-scene{ font-size:4rem; line-height:1; text-align:center; }
+  .tablet{ width:140px; height:140px; background: linear-gradient(160deg,#E9DFC8,#D6C7A5); border:5px solid var(--ink); border-radius:14px; display:flex; align-items:center; justify-content:center; box-shadow: inset 0 0 0 4px rgba(255,255,255,0.35); }
+  .tablet-numeral{ font-family:'Baloo 2', sans-serif; font-weight:800; font-size:2.4rem; color:#5b4a2f; text-shadow: 1px 1px 0 rgba(255,255,255,0.5), -1px -1px 0 rgba(0,0,0,0.25); }
+  .question-text{ font-family:'Baloo 2', sans-serif; font-weight:700; font-size:1.15rem; text-align:center; line-height:1.25; max-width:360px; min-height:50px; display:flex; align-items:center; justify-content:center; }
+
+  .flash{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Baloo 2', sans-serif; font-weight:800; font-size:2.2rem; color:#fff; opacity:0; pointer-events:none; transition:opacity .12s ease; z-index:5; text-shadow: 3px 3px 0 rgba(0,0,0,0.25); text-align:center; padding:20px; }
+  .flash.show{ opacity:1; animation: pop .5s ease; }
+  .flash.good{ background:rgba(76,175,125,0.92); }
+  .flash.bad{ background:rgba(255,107,107,0.92); }
+  @keyframes pop{ 0%{ transform:scale(0.6); } 45%{ transform:scale(1.08); } 100%{ transform:scale(1); } }
+
+  .foot{ display:flex; gap:12px; padding:12px 18px 16px; flex-shrink:0; border-top:4px solid var(--ink); background:var(--cream); }
+  .ans-btn{ flex:1; font-family:'Baloo 2', sans-serif; font-weight:800; font-size:1.2rem; padding:14px 0; border-radius:18px; border:4px solid var(--ink); cursor:pointer; box-shadow: 0 6px 0 var(--ink); transition: transform .08s ease, box-shadow .08s ease; display:flex; align-items:center; justify-content:center; gap:8px; color:var(--ink); }
+  .ans-btn:active{ transform: translateY(6px); box-shadow: 0 0 0 var(--ink); }
+  .yes-btn{ background:var(--grass); color:#fff; }
+  .no-btn{ background:var(--coral); color:#fff; }
+  .ans-btn:disabled{ opacity:0.55; pointer-events:none; }
+
+  .foot-mcq{ display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px 18px 16px; flex-shrink:0; border-top:4px solid var(--ink); background:var(--cream); }
+  .mcq-btn{ font-family:'Nunito', sans-serif; font-weight:800; font-size:0.92rem; padding:12px 8px; border-radius:14px; border:4px solid var(--ink); cursor:pointer; background:#fff; box-shadow: 0 5px 0 var(--ink); transition: transform .08s ease, box-shadow .08s ease; color:var(--ink); text-align:center; line-height:1.15; }
+  .mcq-btn:active{ transform: translateY(5px); box-shadow: 0 0 0 var(--ink); }
+  .mcq-btn:disabled{ pointer-events:none; }
+  .mcq-btn.correct-pick{ background:var(--grass); color:#fff; }
+  .mcq-btn.wrong-pick{ background:var(--coral); color:#fff; }
+  .mcq-btn.reveal-correct{ background:var(--grass); color:#fff; opacity:0.85; }
+
+  .hidden{ display:none !important; }
+
+  .overlay-screen{ position:absolute; inset:0; background:var(--paper); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:26px; gap:12px; z-index:10; }
+  .overlay-screen h1{ font-family:'Baloo 2', sans-serif; font-size:1.6rem; margin:0; color:var(--ink); }
+  .big-emoji{ font-size:3.6rem; }
+  .start-btn{ font-family:'Baloo 2', sans-serif; font-weight:800; font-size:1.15rem; background:var(--sun); border:4px solid var(--ink); border-radius:16px; padding:13px 32px; cursor:pointer; box-shadow: 0 6px 0 var(--ink); color:var(--ink); }
+  .start-btn:active{ transform:translateY(6px); box-shadow:0 0 0 var(--ink); }
+  .plan-row{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; font-size:0.75rem; font-weight:800; font-family:'Baloo 2', sans-serif; }
+  .plan-chip{ border:3px solid var(--ink); border-radius:999px; padding:5px 10px; }
+  .score-big{ font-family:'Baloo 2', sans-serif; font-weight:800; font-size:2.7rem; color:var(--ink); }
+  .medal-row{ display:flex; gap:8px; font-size:1.8rem; }
+
+  @media (max-height:660px){
+    .illustration{ width:100px; height:100px; }
+    .tablet{ width:100px; height:100px; }
+    .tablet-numeral{ font-size:1.9rem; }
+    .emoji-scene{ font-size:3rem; }
+    .question-text{ font-size:1rem; min-height:44px; }
+    .ans-btn{ padding:11px 0; font-size:1.05rem; }
+    .mcq-btn{ padding:9px 6px; font-size:0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="card" id="card">
+
+    <div class="head">
+      <div class="head-row">
+        <div class="brand">REVIEW</div>
+        <div class="score-pill">⭐ <span id="scoreVal">0</span></div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-seg seg-paul" id="segPaul" style="width:0%"></div>
+        <div class="progress-seg seg-roman" id="segRoman" style="width:0%"></div>
+        <div class="progress-seg seg-review" id="segReview" style="width:0%"></div>
+      </div>
+      <div class="q-count" id="qCount">Question 1 of 30</div>
+    </div>
+
+    <div class="section-banner banner-paul" id="sectionBanner">👨‍👧‍👦 Part 1 · Paul’s Day</div>
+
+    <div class="body" id="body">
+      <div class="cat-tag" id="catTag">TRUE OR FALSE</div>
+      <div class="illustration" id="illustration"></div>
+      <div class="emoji-scene" id="emojiScene" style="display:none;"></div>
+      <div class="question-text" id="questionText"></div>
+      <div class="flash" id="flash">Nice!</div>
+    </div>
+
+    <div class="foot" id="footYesNo">
+      <button class="ans-btn no-btn" id="noBtn">✖ No</button>
+      <button class="ans-btn yes-btn" id="yesBtn">✔ Yes</button>
+    </div>
+    <div class="foot-mcq hidden" id="footMcq"></div>
+
+    <div class="overlay-screen" id="startScreen">
+      <div class="big-emoji">⏰🏛️📝</div>
+      <h1>REVIEW</h1>
+      <div class="plan-row">
+        <div class="plan-chip" style="background:var(--sun);">1️⃣ Paul’s Day · 10</div>
+        <div class="plan-chip" style="background:#D8CCF0;">2️⃣ Numerals · 12</div>
+        <div class="plan-chip" style="background:#BFE3FF;">3️⃣ Review · 8</div>
+      </div>
+      <button class="start-btn" id="startBtn">Start Game ▶</button>
+    </div>
+
+    <div class="overlay-screen hidden" id="endScreen">
+      <div class="big-emoji" id="endEmoji">🏆</div>
+      <h1 id="endTitle">Great Job!</h1>
+      <div class="score-big"><span id="finalScore">0</span>/30</div>
+      <div class="medal-row" id="medalRow"></div>
+      <button class="start-btn" id="restartBtn">Play Again 🔁</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const paulQs = [
+  {time:"7:00", emoji:"🛏️⏰☀️", text:"Paul gets up at six o'clock.", answer:false},
+  {time:null, emoji:"👨‍👩‍👧‍👦", text:"Paul has got two children.", answer:true},
+  {time:null, emoji:"🏢💼💻", text:"Paul works at a zoo.", answer:false},
+  {time:"1:00", emoji:"🥪🍎🥛", text:"At one o'clock, Paul has lunch.", answer:true},
+  {time:"5:00", emoji:"🚶‍♂️🏠", text:"Paul walks home at five o'clock.", answer:true},
+  {time:null, emoji:"🍝👨‍👩‍👧‍👦", text:"Paul has dinner with the children.", answer:true},
+  {time:"9:00", emoji:"🛏️🧒🧒", text:"The children go to bed at seven o'clock.", answer:false},
+  {time:null, emoji:"🌙🛋️📺", text:"In the evening, Paul plays football.", answer:false},
+  {time:"8:00", emoji:"🪥😁", text:"Paul brushes his teeth at eight o'clock.", answer:true},
+  {time:"10:00", emoji:"🌙🛏️😴", text:"Paul goes to bed at ten o'clock.", answer:true},
+];
+
+const romanQs = [
+  {numeral:"I", claim:1, answer:true},
+  {numeral:"II", claim:3, answer:false},
+  {numeral:"III", claim:3, answer:true},
+  {numeral:"IV", claim:5, answer:false},
+  {numeral:"V", claim:5, answer:true},
+  {numeral:"VI", claim:7, answer:false},
+  {numeral:"VII", claim:7, answer:true},
+  {numeral:"VIII", claim:9, answer:false},
+  {numeral:"IX", claim:9, answer:true},
+  {numeral:"X", claim:11, answer:false},
+  {numeral:"XI", claim:11, answer:true},
+  {numeral:"XII", claim:11, answer:false},
+];
+
+const reviewQs = [
+  { visual:"clock", time:"7:00", emoji:"🛏️☀️🙆", text:"I ... at seven o'clock in the morning.", options:["get dressed","get up","have breakfast","go to bed"], correct:1 },
+  { visual:"clock", time:"8:00", emoji:"🍝🍽️🌙", text:"I ... at eight o'clock in the evening.", options:["go to school","brush my teeth","have dinner","get up"], correct:2 },
+  { visual:"emoji", emoji:"🪥😁", text:"When ... you brush your teeth?", options:["do","doing","does","did"], correct:0 },
+  { visual:"clock", time:"4:00", emoji:"⏰❓", text:"...the time?", options:["When's","What's","Is","Where's"], correct:1 },
+  { visual:"clock", time:"10:00", emoji:"🛏️", text:"He ... to bed at ten o'clock.", options:["going","go","goes","went"], correct:2 },
+  { visual:"clock", time:"5:00", emoji:"🏞️⚽", text:"She ... in the park at five o'clock.", options:["plays","playing","play","played"], correct:0 },
+  { visual:"emoji", emoji:"🚗🔑🐾", text:"In the story, ... helps get Mum's keys from under the car.", options:["Misty","Whisper","Thunder","Star"], correct:2 },
+  { visual:"sundial", time:"9:00", emoji:"", text:"What time is it on the sundial?", options:["It's 6 o'clock.","It's 9 o'clock.","It's 11 o'clock.","It's 3 o'clock."], correct:1 },
+];
+
+const sections = [
+  {name:"paul", label:"👨‍👧‍👦 Part 1 · Paul’s Day", tag:"TRUE OR FALSE", bannerClass:"banner-paul", catClass:"cat-clock", mode:"yesno", items: paulQs},
+  {name:"roman", label:"🏛️ Part 2 · Roman Numerals", tag:"TRUE OR FALSE", bannerClass:"banner-roman", catClass:"cat-roman", mode:"yesno", items: romanQs},
+  {name:"review", label:"📝 Part 3 · Review", tag:"CHOOSE ONE", bannerClass:"banner-review", catClass:"cat-review", mode:"mcq", items: reviewQs},
+];
+
+let questions = [];
+sections.forEach(sec=>{ sec.items.forEach(item=>{ questions.push({section:sec, mode:sec.mode, data:item}); }); });
+const TOTAL = questions.length;
+const paulCount = paulQs.length, romanCount = romanQs.length, reviewCount = reviewQs.length;
+
+let currentIndex = 0, score = 0, answered = false;
+
+const startScreen = document.getElementById('startScreen');
+const endScreen = document.getElementById('endScreen');
+const startBtn = document.getElementById('startBtn');
+const restartBtn = document.getElementById('restartBtn');
+const footYesNo = document.getElementById('footYesNo');
+const footMcq = document.getElementById('footMcq');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const flash = document.getElementById('flash');
+const illustration = document.getElementById('illustration');
+const emojiScene = document.getElementById('emojiScene');
+const questionText = document.getElementById('questionText');
+const catTag = document.getElementById('catTag');
+const scoreVal = document.getElementById('scoreVal');
+const sectionBanner = document.getElementById('sectionBanner');
+const segPaul = document.getElementById('segPaul');
+const segRoman = document.getElementById('segRoman');
+const segReview = document.getElementById('segReview');
+const qCount = document.getElementById('qCount');
+
+function makeClockSVG(timeStr, numbered){
+  const [hRaw, mRaw] = timeStr.split(":").map(Number);
+  const h = hRaw % 12, m = mRaw;
+  const minAngle = (m/60)*360;
+  const hourAngle = ((h + m/60)/12)*360;
+  const cx=70, cy=70, r=56;
+  function point(angleDeg, len){
+    const rad = (angleDeg-90) * Math.PI/180;
+    return [cx + len*Math.cos(rad), cy + len*Math.sin(rad)];
+  }
+  let ticks = "", numbers = "";
+  for(let i=0;i<12;i++){
+    const ang = i*30;
+    const label = i===0 ? 12 : i;
+    if (numbered){
+      const [nx,ny] = point(ang, r-14);
+      numbers += `<text class="clock-num" x="${nx}" y="${ny}">${label}</text>`;
+    } else {
+      const [x1,y1] = point(ang, r-9);
+      const [x2,y2] = point(ang, r-2);
+      ticks += `<line class="clock-tick" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    }
+  }
+  const [hx,hy] = point(hourAngle, r*0.48);
+  const [mx,my] = point(minAngle, r*0.76);
+  return `<svg viewBox="0 0 140 140" width="140" height="140">
+    <circle class="clock-face" cx="${cx}" cy="${cy}" r="${r}"/>
+    ${ticks}${numbers}
+    <line class="clock-hand-hour" x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}"/>
+    <line class="clock-hand-min" x1="${cx}" y1="${cy}" x2="${mx}" y2="${my}"/>
+    <circle class="clock-pin" cx="${cx}" cy="${cy}" r="6"/>
+  </svg>`;
+}
+
+function makeSundialSVG(timeStr){
+  const [hRaw] = timeStr.split(":").map(Number);
+  const h = hRaw % 12;
+  const cx=70, cy=70, r=56;
+  const hourAngle = (h/12)*360;
+  function point(angleDeg, len){
+    const rad = (angleDeg-90) * Math.PI/180;
+    return [cx + len*Math.cos(rad), cy + len*Math.sin(rad)];
+  }
+  let numbers = "";
+  for(let i=0;i<12;i++){
+    const label = i===0 ? 12 : i;
+    const [nx,ny] = point(i*30, r-14);
+    numbers += `<text class="clock-num" x="${nx}" y="${ny}">${label}</text>`;
+  }
+  const [sx,sy] = point(hourAngle, r*0.62);
+  return `<svg viewBox="0 0 140 140" width="140" height="140">
+    <circle class="sundial-base" cx="${cx}" cy="${cy}" r="${r}"/>
+    ${numbers}
+    <line class="sundial-shadow" x1="${cx}" y1="${cy}" x2="${sx}" y2="${sy}"/>
+    <polygon class="sundial-gnomon" points="${cx-8},${cy} ${cx+8},${cy} ${cx},${cy-26}"/>
+  </svg>`;
+}
+
+function updateProgress(){
+  segPaul.style.width = (Math.min(currentIndex, paulCount)/TOTAL*100) + "%";
+  segRoman.style.width = (Math.max(0, Math.min(currentIndex, paulCount+romanCount)-paulCount)/TOTAL*100) + "%";
+  segReview.style.width = (Math.max(0, currentIndex-(paulCount+romanCount))/TOTAL*100) + "%";
+}
+
+function loadQuestion(){
+  answered = false;
+  flash.classList.remove('show');
+
+  const q = questions[currentIndex];
+  const sec = q.section;
+
+  qCount.textContent = `Question ${currentIndex+1} of ${TOTAL}`;
+  updateProgress();
+  sectionBanner.textContent = sec.label;
+  sectionBanner.className = "section-banner " + sec.bannerClass;
+  catTag.textContent = sec.tag;
+  catTag.className = "cat-tag " + sec.catClass;
+
+  if (sec.mode === "yesno"){
+    footYesNo.classList.remove('hidden');
+    footMcq.classList.add('hidden');
+    footMcq.innerHTML = "";
+    yesBtn.disabled = false; noBtn.disabled = false;
+    yesBtn.className = "ans-btn yes-btn";
+    noBtn.className = "ans-btn no-btn";
+    /* FIX: clear the outline left over from the previous answer */
+    yesBtn.style.outline = "";
+    noBtn.style.outline = "";
+
+    if (sec.name === "paul"){
+      const d = q.data;
+      illustration.style.display = d.time ? "flex" : "none";
+      illustration.innerHTML = d.time ? makeClockSVG(d.time, true) : "";
+      emojiScene.style.display = "block";
+      emojiScene.textContent = d.emoji;
+      questionText.textContent = d.text;
+    } else {
+      const d = q.data;
+      illustration.style.display = "flex";
+      illustration.innerHTML = `<div class="tablet"><div class="tablet-numeral">${d.numeral}</div></div>`;
+      emojiScene.style.display = "none";
+      questionText.textContent = `${d.numeral} = ${d.claim}`;
+    }
+  } else {
+    footYesNo.classList.add('hidden');
+    footMcq.classList.remove('hidden');
+
+    const d = q.data;
+    if (d.visual === "clock"){
+      illustration.style.display = "flex";
+      illustration.innerHTML = makeClockSVG(d.time, true);
+      emojiScene.style.display = d.emoji ? "block" : "none";
+      emojiScene.textContent = d.emoji || "";
+    } else if (d.visual === "sundial"){
+      illustration.style.display = "flex";
+      illustration.innerHTML = makeSundialSVG(d.time);
+      emojiScene.style.display = "none";
+    } else {
+      illustration.style.display = "none";
+      illustration.innerHTML = "";
+      emojiScene.style.display = "block";
+      emojiScene.textContent = d.emoji || "";
+    }
+    questionText.textContent = d.text;
+
+    footMcq.innerHTML = "";
+    d.options.forEach((opt, idx)=>{
+      const btn = document.createElement('button');
+      btn.className = "mcq-btn";
+      btn.textContent = opt;
+      btn.addEventListener('click', ()=>handleMcqAnswer(idx));
+      footMcq.appendChild(btn);
+    });
+  }
+}
+
+function showFlash(correct){
+  flash.textContent = correct ? "✔ Yes! Nice!" : "✖ Not quite!";
+  flash.classList.remove('good','bad');
+  flash.classList.add(correct ? 'good' : 'bad');
+  flash.classList.add('show');
+}
+
+function nextOrFinish(){
+  setTimeout(()=>{
+    currentIndex++;
+    if (currentIndex >= TOTAL){ finishGame(); } else { loadQuestion(); }
+  }, 700);
+}
+
+function handleAnswer(userSaysYes){
+  if (answered) return;
+  answered = true;
+  yesBtn.disabled = true; noBtn.disabled = true;
+
+  const q = questions[currentIndex];
+  const isCorrect = (userSaysYes === q.data.answer);
+  if (isCorrect){ score++; scoreVal.textContent = score; }
+
+  (userSaysYes ? yesBtn : noBtn).style.outline = isCorrect ? "4px solid #2d7a4f" : "4px solid #b23b3b";
+
+  showFlash(isCorrect);
+  nextOrFinish();
+}
+
+function handleMcqAnswer(idx){
+  if (answered) return;
+  answered = true;
+  const d = questions[currentIndex].data;
+  const buttons = footMcq.querySelectorAll('.mcq-btn');
+  buttons.forEach(b=> b.disabled = true);
+
+  const isCorrect = (idx === d.correct);
+  if (isCorrect){ score++; scoreVal.textContent = score; }
+
+  buttons[idx].classList.add(isCorrect ? "correct-pick" : "wrong-pick");
+  if (!isCorrect){ buttons[d.correct].classList.add("reveal-correct"); }
+
+  showFlash(isCorrect);
+  nextOrFinish();
+}
+
+function finishGame(){
+  segPaul.style.width = (paulCount/TOTAL*100) + "%";
+  segRoman.style.width = (romanCount/TOTAL*100) + "%";
+  segReview.style.width = (reviewCount/TOTAL*100) + "%";
+  document.getElementById('finalScore').textContent = score;
+  let title, emoji, medals;
+  if (score >= 27){ title = "Superstar!"; emoji = "🏆"; medals = "🥇🥇🥇"; }
+  else if (score >= 21){ title = "Great Job!"; emoji = "🎉"; medals = "🥈🥈"; }
+  else if (score >= 14){ title = "Good Try!"; emoji = "👍"; medals = "🥉"; }
+  else { title = "Keep Practicing!"; emoji = "💪"; medals = "🌱"; }
+  document.getElementById('endTitle').textContent = title;
+  document.getElementById('endEmoji').textContent = emoji;
+  document.getElementById('medalRow').textContent = medals;
+  endScreen.classList.remove('hidden');
+}
+
+startBtn.addEventListener('click', ()=>{
+  startScreen.classList.add('hidden');
+  loadQuestion();
+});
+restartBtn.addEventListener('click', ()=>{
+  currentIndex = 0; score = 0; scoreVal.textContent = 0;
+  endScreen.classList.add('hidden');
+  loadQuestion();
+});
+yesBtn.addEventListener('click', ()=>handleAnswer(true));
+noBtn.addEventListener('click', ()=>handleAnswer(false));
+</script>
+</body>
+</html>
